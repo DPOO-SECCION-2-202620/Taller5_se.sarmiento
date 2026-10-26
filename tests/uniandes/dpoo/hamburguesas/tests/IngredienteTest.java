@@ -13,26 +13,26 @@ public class IngredienteTest
     private Ingrediente ingrediente1;
 
     @BeforeEach
-    void setUp( ) throws Exception
+    void setUp() throws Exception
     {
-        ingrediente1 = new Ingrediente( "tomate", 1000 );
+        ingrediente1 = new Ingrediente("tomate", 1000);
     }
 
     @AfterEach
-    void tearDown( ) throws Exception
+    void tearDown() throws Exception
     {
     }
 
     @Test
-    void testGetNombre( )
+    void testGetNombre()
     {
-        assertEquals( "tomate", ingrediente1.getNombre( ), "El nombre del ingrediente no es el esperado." );
+        assertEquals("tomate", ingrediente1.getNombre(), "El nombre del ingrediente no es el esperado.");
     }
 
     @Test
-    void testGetCostoAdicional( )
+    void testGetCostoAdicional()
     {
-        assertEquals( 1000, ingrediente1.getCostoAdicional( ), "El costo adicional del ingrediente no es el esperado." );
+        assertEquals(1000, ingrediente1.getCostoAdicional(), "El costo adicional del ingrediente no es el esperado.");
     }
 
 }

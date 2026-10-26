@@ -20,7 +20,7 @@ public class Ingrediente
      * @param nombre
      * @param costoAdicional
      */
-    public Ingrediente( String nombre, int costoAdicional )
+    public Ingrediente(String nombre, int costoAdicional)
     {
         this.nombre = nombre;
         this.costoAdicional = costoAdicional;
@@ -30,7 +30,7 @@ public class Ingrediente
      * Retorna el nombre del ingrediente
      * @return
      */
-    public String getNombre( )
+    public String getNombre()
     {
         return nombre;
     }
@@ -39,7 +39,7 @@ public class Ingrediente
      * Retorna el costo adicional del ingrediente
      * @return
      */
-    public int getCostoAdicional( )
+    public int getCostoAdicional()
     {
         return costoAdicional;
     }

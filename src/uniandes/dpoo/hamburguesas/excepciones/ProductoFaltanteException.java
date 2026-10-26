@@ -15,13 +15,13 @@ public class ProductoFaltanteException extends HamburguesaException
      * Construye la excepción registrando el nombre del producto
      * @param nombreProducto El producto faltante
      */
-    public ProductoFaltanteException( String nombreProducto )
+    public ProductoFaltanteException(String nombreProducto)
     {
         this.nombreProducto = nombreProducto;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "El producto " + nombreProducto + " no aparece en la información del restaurante";
     }

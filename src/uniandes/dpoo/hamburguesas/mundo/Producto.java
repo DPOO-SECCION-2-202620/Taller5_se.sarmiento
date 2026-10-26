@@ -9,13 +9,13 @@ public interface Producto
      * Retorna el precio que aparecerá en la factura del pedido
      * @return
      */
-    public int getPrecio( );
+    public int getPrecio();
 
     /**
      * Retorna el nombre del producto
      * @return
      */
-    public String getNombre( );
+    public String getNombre();
 
     /**
      * Retorna el texto que describe al producto y que debe aparecer en la factura.
@@ -23,5 +23,5 @@ public interface Producto
      * La estructura del texto dependerá del tipo de producto
      * @return Un texto que incluye al menos el nombre del producto y el precio
      */
-    public String generarTextoFactura( );
+    public String generarTextoFactura();
 }

@@ -28,15 +28,15 @@ public class Combo implements Producto
      * @param descuento El descuento sobre el valor normal de los productos en el combo
      * @param items Los productos que hacen parte del combo
      */
-    public Combo( String nombre, double descuento, ArrayList<ProductoMenu> items )
+    public Combo(String nombre, double descuento, ArrayList<ProductoMenu> items)
     {
-        this.itemsCombo = new ArrayList<>( items );
+        this.itemsCombo = new ArrayList<>(items);
         this.nombreCombo = nombre;
         this.descuento = descuento;
     }
 
     @Override
-    public String getNombre( )
+    public String getNombre()
     {
         return nombreCombo;
     }
@@ -47,15 +47,14 @@ public class Combo implements Producto
      * El precio está basado en aplicarle el descuento del combo al valor de cada uno de los productos.
      */
     @Override
-    public int getPrecio( )
+    public int getPrecio()
     {
         double precio = 0;
-        for( Producto i : itemsCombo )
+        for(Producto producto : itemsCombo)
         {
-            precio += i.getPrecio( );
+            precio += producto.getPrecio();
         }
-
-        return ( int ) ( precio * descuento );
+        return (int) (precio * (1 - descuento));
     }
 
     /**
@@ -64,14 +63,14 @@ public class Combo implements Producto
      * El texto incluye el nombre del combo, su costo y el valor del descuento
      */
     @Override
-    public String generarTextoFactura( )
+    public String generarTextoFactura()
     {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( "Combo " + nombreCombo + "\n" );
-        sb.append( " Descuento: " + descuento + "\n" );
-        sb.append( "            " + getPrecio( ) + "\n" );
+        StringBuffer sb = new StringBuffer();
+        sb.append("Combo " + nombreCombo + "\n");
+        sb.append(" Descuento: " + descuento + "\n");
+        sb.append("            " + getPrecio() + "\n");
 
-        return sb.toString( );
+        return sb.toString();
     }
 
 }

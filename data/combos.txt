@@ -1,4 +1,4 @@
-combo corral;10%;corral;papas medianas;gaseosa
-combo corral queso;10%;corral queso;papas medianas;gaseosa
+combo corral;10%;hamburguesa;papas;gaseosa
+combo especial queso;10%;hamburguesa queso;papas;gaseosa
 combo todoterreno;7%;todoterreno;papas grandes;gaseosa
-combo especial;9.5%;especial;papas medianas;gaseosa
+combo especial;9.5%;especial;papas;gaseosa

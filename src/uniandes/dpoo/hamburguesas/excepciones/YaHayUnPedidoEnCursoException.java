@@ -21,14 +21,14 @@ public class YaHayUnPedidoEnCursoException extends HamburguesaException
      * @param nombreCliente
      * @param nombreNuevoCliente
      */
-    public YaHayUnPedidoEnCursoException( String nombreCliente, String nombreNuevoCliente )
+    public YaHayUnPedidoEnCursoException(String nombreCliente, String nombreNuevoCliente)
     {
         this.nombreCliente = nombreCliente;
         this.nombreNuevoCliente = nombreNuevoCliente;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "Ya existe un pedido en curso, para el cliente " + nombreCliente + " así que no se puede crear un pedido para " + nombreNuevoCliente;
     }

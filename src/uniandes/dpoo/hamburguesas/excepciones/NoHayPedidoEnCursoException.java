@@ -7,7 +7,7 @@ package uniandes.dpoo.hamburguesas.excepciones;
 public class NoHayPedidoEnCursoException extends HamburguesaException
 {
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "Actualmente no hay un pedido en curso";
     }

@@ -15,13 +15,13 @@ public class ProductoRepetidoException extends HamburguesaException
      * Construye la excepción registrando el nombre del producto
      * @param nombreProducto El producto repetido
      */
-    public ProductoRepetidoException( String nombreProducto )
+    public ProductoRepetidoException(String nombreProducto)
     {
         this.nombreProducto = nombreProducto;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "El producto " + nombreProducto + " está repetido";
     }

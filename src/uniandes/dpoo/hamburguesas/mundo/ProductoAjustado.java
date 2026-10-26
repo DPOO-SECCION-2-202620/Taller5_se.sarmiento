@@ -1,6 +1,7 @@
 package uniandes.dpoo.hamburguesas.mundo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Un producto ajustado es un producto para el cual el cliente solicitó alguna modificación.
@@ -26,26 +27,43 @@ public class ProductoAjustado implements Producto
      * Construye un nuevo producto ajustado a partir del producto base y sin modificaciones
      * @param productoBase El producto base que se va a ajustar
      */
-    public ProductoAjustado( ProductoMenu productoBase )
+    public ProductoAjustado(ProductoMenu productoBase)
     {
         this.productoBase = productoBase;
-        agregados = new ArrayList<Ingrediente>( );
-        eliminados = new ArrayList<Ingrediente>( );
+        agregados = new ArrayList<Ingrediente>();
+        eliminados = new ArrayList<Ingrediente>();
     }
 
     @Override
-    public String getNombre( )
+    public String getNombre()
     {
-        return productoBase.getNombre( );
+        return productoBase.getNombre();
     }
 
     /**
      * Retorna el precio del producto ajustado, que debe ser igual al del producto base, sumándole el precio de los ingredientes adicionales.
      */
     @Override
-    public int getPrecio( )
+    public int getPrecio()
     {
-        return 0;
+    	int precioBase = productoBase.getPrecio();
+    	int precioAgregado = 0;
+    	for (Ingrediente ingrediente : agregados) {
+    		precioAgregado += ingrediente.getCostoAdicional();
+    	}
+    	return precioBase + precioAgregado;
+    }
+    
+    public List<Ingrediente> agregarIngrediente(Ingrediente ingrediente)
+    {
+    	agregados.add(ingrediente);
+        return agregados;
+    }
+    
+    public List<Ingrediente> eliminarIngrediente(Ingrediente ingrediente)
+    {
+    	eliminados.add(ingrediente);
+        return eliminados;
     }
 
     /**
@@ -54,23 +72,23 @@ public class ProductoAjustado implements Producto
      * El texto incluye el producto base, los ingredientes adicionales con su costo, los ingredientes eliminados, y el precio total
      */
     @Override
-    public String generarTextoFactura( )
+    public String generarTextoFactura()
     {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( productoBase );
-        for( Ingrediente ing : agregados )
+        StringBuffer sb = new StringBuffer();
+        sb.append(productoBase.generarTextoFactura());
+        for(Ingrediente ing : agregados)
         {
-            sb.append( "    +" + ing.getNombre( ) );
-            sb.append( "                " + ing.getCostoAdicional( ) );
+            sb.append("    +" + ing.getNombre());
+            sb.append("                " + ing.getCostoAdicional() + "\n");
         }
-        for( Ingrediente ing : eliminados )
+        for(Ingrediente ing : eliminados)
         {
-            sb.append( "    -" + ing.getNombre( ) );
+            sb.append("    -" + ing.getNombre() + "\n");
         }
 
-        sb.append( "            " + getPrecio( ) + "\n" );
+        sb.append("            " + getPrecio() + "\n");
 
-        return sb.toString( );
+        return sb.toString();
     }
 
 }

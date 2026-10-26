@@ -16,13 +16,13 @@ public class IngredienteRepetidoException extends HamburguesaException
      * 
      * @param nombreIngrediente El ingrediente repetido
      */
-    public IngredienteRepetidoException( String nombreIngrediente )
+    public IngredienteRepetidoException(String nombreIngrediente)
     {
         this.nombreIngrediente = nombreIngrediente;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "El ingrediente " + nombreIngrediente + " está repetido";
     }
